@@ -1,5 +1,5 @@
 {
-  "reviewedThrough": "2026-11-07",
+  "reviewedThrough": "2026-11-28",
   "items": [
     {
       "id": "2026-11-28-jun1-listening-150",
@@ -11,12 +11,98 @@
       ]
     },
     {
-      "id": "2026-11-28-2kyu-listening-100",
-      "date": "2026-11-28",
+      "id": "2026-11-26-2kyu-listening-100",
+      "date": "2026-11-26",
       "text": "2級のリスニング問題を100問追加しました",
       "places": [
         "grade:2級",
         "2級:listening"
+      ]
+    },
+    {
+      "id": "2026-11-24-reading-choice-order",
+      "date": "2026-11-24",
+      "text": "リーディングで、正解の位置が先頭に偏らないよう、選択肢を並べ直しました",
+      "places": [
+        "3級:reading",
+        "4級:reading",
+        "5級:reading"
+      ]
+    },
+    {
+      "id": "2026-11-22-vocab-next-skill",
+      "date": "2026-11-22",
+      "text": "単語の結果画面で、次に取り組むとよい技能をすすめるようにしました",
+      "places": [
+        "1級:vocabulary",
+        "準1級:vocabulary",
+        "2級:vocabulary",
+        "準2級プラス:vocabulary",
+        "準2級:vocabulary",
+        "3級:vocabulary",
+        "4級:vocabulary",
+        "5級:vocabulary"
+      ]
+    },
+    {
+      "id": "2026-11-21-speaking-recognition",
+      "date": "2026-11-21",
+      "text": "スピーキングの音声認識を改善しました。英語がカタカナで認識されにくくなり、Webでも録音を文字に起こします",
+      "places": [
+        "1級:speaking",
+        "準1級:speaking",
+        "2級:speaking",
+        "準2級プラス:speaking",
+        "準2級:speaking",
+        "3級:speaking"
+      ]
+    },
+    {
+      "id": "2026-11-21-subscribe-page",
+      "date": "2026-11-21",
+      "text": "購入ページで、定価と申込期限、無料プランとの違いを見やすくしました",
+      "places": [
+        "general"
+      ]
+    },
+    {
+      "id": "2026-11-15-grammar-grades",
+      "date": "2026-11-15",
+      "text": "文法で、テーマの前に級を選べるようにしました。5級から2級まで、それぞれの級の文法を学べます",
+      "places": [
+        "grade:2級",
+        "2級:grammar",
+        "grade:準2級プラス",
+        "準2級プラス:grammar",
+        "grade:準2級",
+        "準2級:grammar",
+        "grade:3級",
+        "3級:grammar",
+        "grade:4級",
+        "4級:grammar",
+        "grade:5級",
+        "5級:grammar"
+      ]
+    },
+    {
+      "id": "2026-11-11-speaking-buddy-retry",
+      "date": "2026-11-11",
+      "text": "スピーキングの結果で、伸ばしたいパートをバディがすすめ、同じセットをその場でもう1回できるようにしました",
+      "places": [
+        "1級:speaking",
+        "準1級:speaking",
+        "2級:speaking",
+        "準2級プラス:speaking",
+        "準2級:speaking",
+        "3級:speaking"
+      ]
+    },
+    {
+      "id": "2026-11-11-signup-first-set",
+      "date": "2026-11-11",
+      "text": "登録のあと、そのまま単語の1セットを始められるようにしました",
+      "places": [
+        "general"
       ]
     },
     {
