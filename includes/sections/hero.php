@@ -33,6 +33,10 @@
       $store_on_hero = true;
       include __DIR__ . '/../store-cta.php';
       ?>
+      <?php
+      // 級LP・技能LPと同じ「一次試験まであと◯日」と申込締切。トップは級を決めていない人向けに「英検の」で出る。
+      include __DIR__ . '/../lp-exam-countdown.php';
+      ?>
     </div>
     <div class="hero-mockup flex-1 w-full">
       <?php echo lp_picture([
