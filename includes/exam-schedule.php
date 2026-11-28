@@ -21,6 +21,7 @@ if (!defined('SITE_NAME')) {
  * kind: first（一次）/ second（二次）。
  * grades: 対象の級スラッグ。二次試験は 4級・5級にない。
  * apply_until: 個人申込の締切（Y-m-d）。この日までは締切も表示する。
+ * round: 「第3回」など。締切が近いときの一文に使う（無ければ name を使う）。
  */
 function lp_exam_events(): array
 {
@@ -30,6 +31,7 @@ function lp_exam_events(): array
     return [
         [
             'name' => '2026年度 第3回 一次試験',
+            'round' => '第3回',
             'short' => '一次試験',
             'kind' => 'first',
             'dates' => ['2027-01-24'],
@@ -38,6 +40,7 @@ function lp_exam_events(): array
         ],
         [
             'name' => '2026年度 第3回 二次試験',
+            'round' => '第3回',
             'short' => '二次試験',
             'kind' => 'second',
             'dates' => ['2027-02-28', '2027-03-07'],
@@ -98,6 +101,42 @@ function lp_next_exam(string $grade = '', ?DateTimeImmutable $today = null, stri
         }
     }
     return null;
+}
+
+/** 申込締切の何日前から、締切を目立たせるか */
+const LP_EXAM_APPLY_URGENT_DAYS = 21;
+
+/**
+ * 締切が近いときの一文の材料。締切が無い・過ぎた・まだ先なら null。
+ * @param array{event: array, apply_until: string} $next lp_next_exam() の戻り値
+ * @return array{round: string, label: string, days: int}|null
+ */
+function lp_exam_apply_urgency(array $next, ?DateTimeImmutable $today = null): ?array
+{
+    $apply = (string) ($next['apply_until'] ?? '');
+    if ($apply === '') {
+        return null;
+    }
+    $today = $today ?? lp_exam_today();
+    $days = (int) $today->diff(lp_exam_day($apply))->days;
+    if (lp_exam_day($apply) < $today || $days > LP_EXAM_APPLY_URGENT_DAYS) {
+        return null;
+    }
+    $event = $next['event'];
+    return [
+        'round' => (string) ($event['round'] ?? $event['name']),
+        'label' => lp_exam_date_label($apply),
+        'days' => $days,
+    ];
+}
+
+/** 一次試験まで2週間以上あるときの「約◯週間」。それ以外は null */
+function lp_exam_weeks_left(array $next): ?int
+{
+    if (($next['event']['kind'] ?? '') !== 'first' || (int) $next['days'] < 14) {
+        return null;
+    }
+    return intdiv((int) $next['days'], 7);
 }
 
 /** 試験日の表示（二次は「A日程 2月28日（日）／B日程 3月7日（日）」） */
