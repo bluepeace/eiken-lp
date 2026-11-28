@@ -1368,8 +1368,8 @@ function grade_content_all(): array
 
         'jun2kyu' => [
             'level_label' => '高校中級程度',
-            'hero_kicker' => '英検対策アプリ',
-            'hero_headline' => '準2級対策を、本試験形式で。',
+            'hero_kicker' => '英検準2級対策アプリ',
+            'hero_headline' => '単語から面接まで、本試験形式で。',
             'hero_chips' => ['Eメール対応', '日常的な話題', '高校中級程度'],
             'hero_lead' => '日常的な話題を扱う級です。2024年から入ったEメールと英作文を、単語からスピーキングまで本試験形式で対策できます。文法は、完了と関係詞の使い分けを、1テーマ5問で確かめられます。',
             'blog_tag_slug' => '英検準2級',
@@ -1662,8 +1662,8 @@ function grade_content_all(): array
 
         '3kyu' => [
             'level_label' => '中学卒業程度',
-            'hero_kicker' => '英検対策アプリ',
-            'hero_headline' => '3級対策を、本試験形式で。',
+            'hero_kicker' => '英検3級対策アプリ',
+            'hero_headline' => '単語から面接まで、本試験形式で。',
             'hero_chips' => ['Eメール対応', '日常的な話題', '中学卒業程度'],
             'hero_lead' => '中学卒業程度の級です。日常的な話題の読解と、Eメール・英作文を、単語からスピーキングまで本試験形式で対策できます。文法は、時制の選択と文の組み立てを、1テーマ5問で確かめられます。',
             'blog_tag_slug' => '英検3級',
