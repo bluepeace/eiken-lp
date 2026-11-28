@@ -172,7 +172,10 @@ $GRADES = [
     'jun1kyu' => [
         'name' => '英検準1級',
         'name_short' => '準1級',
-        'description' => '英検準1級対策アプリならAiKen。大学中級レベルの単語・リーディング・リスニング・ライティング・スピーキングを本試験形式で対策。10,000問超、AI採点・添削に対応。登録してすぐ始められます。',
+        // 「英検準一級 アプリ」は順位9.8前後なのに CTR 0.9%（2026-11-28 集客レポート §10〜§11）。準一級の表記と「登録無料」を先頭近くに出す。
+        // 比較記事 /blog/eiken-jun1kyu-app/ のタイトル（おすすめ7選）とは言い回しを分け、クリックを割らない。
+        'title' => '英検準1級（準一級）対策アプリ｜単語・4技能・AI添削、登録無料｜AiKen',
+        'description' => '英検準1級（準一級）の対策アプリAiKen。単語・リーディング・リスニング、要約と英作文のAI添削、面接まで本試験形式で対策できます。カード登録なしで始められ、単語テストは無料。10,000問超。',
     ],
     '2kyu' => [
         'name' => '英検2級',
@@ -224,7 +227,7 @@ function get_grade_meta(string $level): array {
     if (!$g) {
         return get_page_meta('top');
     }
-    $title = $g['name'] . '対策アプリ｜' . SITE_NAME . '（' . SITE_READING . '）';
+    $title = $g['title'] ?? ($g['name'] . '対策アプリ｜' . SITE_NAME . '（' . SITE_READING . '）');
     return [
         'title' => $title,
         'description' => $g['description'],
