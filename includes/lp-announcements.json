@@ -2,6 +2,24 @@
   "reviewedThrough": "2026-11-07",
   "items": [
     {
+      "id": "2026-11-28-jun1-listening-150",
+      "date": "2026-11-28",
+      "text": "準1級のリスニング問題を150問追加しました",
+      "places": [
+        "grade:準1級",
+        "準1級:listening"
+      ]
+    },
+    {
+      "id": "2026-11-28-2kyu-listening-100",
+      "date": "2026-11-28",
+      "text": "2級のリスニング問題を100問追加しました",
+      "places": [
+        "grade:2級",
+        "2級:listening"
+      ]
+    },
+    {
       "id": "2026-11-07-2kyu-speaking-10",
       "date": "2026-11-07",
       "text": "2級のスピーキング問題を10題追加しました",

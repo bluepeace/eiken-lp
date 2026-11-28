@@ -14,7 +14,7 @@
   </div>
   <div class="relative z-10 lp-container flex flex-col items-start gap-12 lg:flex-row lg:items-center lg:gap-16">
     <div class="w-full flex-1 space-y-6 text-left">
-      <p class="text-sm font-medium text-[#007f89]">最終更新 <time datetime="2026-11-15">2026年11月15日</time>。11月2日にAndroidアプリを公開しました。</p>
+      <p class="text-sm font-medium text-[#007f89]">最終更新 <time datetime="2026-11-28">2026年11月28日</time>。2級のリスニングに100問、準1級のリスニングに150問を追加しました。</p>
       <h1 id="hero-heading" class="text-3xl font-bold leading-[1.4] tracking-tight sm:text-4xl md:text-5xl">
         <span class="block text-brand-accent">英検対策アプリはAiKen</span>
         <span class="hero-heading__sub block">5級〜1級を本試験形式で</span>
