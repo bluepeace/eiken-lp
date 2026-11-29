@@ -23,3 +23,5 @@ cache/
 
 # WordPress（Git管理外）
 blog/
+# デプロイ時に scripts/build-sitemap-lastmod.php が作る
+includes/sitemap-lastmod.json

@@ -11,6 +11,11 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # サイトマップの lastmod をコミット日から作るので、履歴を全部取る
+
+      - name: Build sitemap lastmod
+        run: php scripts/build-sitemap-lastmod.php
 
       - name: Deploy files via SCP
         uses: appleboy/scp-action@v0.1.7
