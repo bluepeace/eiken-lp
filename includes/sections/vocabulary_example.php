@@ -41,39 +41,70 @@ $intro = $has_image
         }
         $image = (string) ($shot['image'] ?? '');
         $src = vocabulary_shot_url((string) $grade, $image);
+        $phone_key = (string) ($shot['phone'] ?? '');
+        $phone_src = $phone_key !== '' ? vocabulary_shot_url((string) $grade, $phone_key) : '';
         $kicker = (string) ($shot['kicker'] ?? '');
         $alt = (string) ($shot['alt'] ?? $kicker);
+        $phone_alt = (string) ($shot['phone_alt'] ?? $alt);
         $caption = (string) ($shot['caption'] ?? '');
         $question = (string) ($shot['question'] ?? '');
         $note = (string) ($shot['note'] ?? '');
         $margin = $i === 0 ? 'mt-10 sm:mt-12' : 'mt-12 sm:mt-16';
+        $frames = [];
+        if ($src !== '') {
+            $frames[] = [
+                'src' => $src,
+                'alt' => $alt,
+                'label' => $phone_src !== '' ? 'パソコン' : '',
+                'phone' => false,
+                'width' => 1024,
+                'height' => 638,
+            ];
+        }
+        if ($phone_src !== '') {
+            $frames[] = [
+                'src' => $phone_src,
+                'alt' => $phone_alt,
+                'label' => 'スマートフォン',
+                'phone' => true,
+                'width' => 473,
+                'height' => 1024,
+            ];
+        }
         ?>
     <div class="speaking-example <?php echo $margin; ?>">
-      <?php if ($src !== ''): ?>
-      <figure class="speaking-example__shot">
-        <button
-          type="button"
-          class="grade-capture-card__zoom"
-          data-grade-lightbox="<?php echo htmlspecialchars($src, ENT_QUOTES, 'UTF-8'); ?>"
-          data-grade-lightbox-caption="<?php echo htmlspecialchars($kicker, ENT_QUOTES, 'UTF-8'); ?>"
-          data-grade-lightbox-alt="<?php echo htmlspecialchars($alt, ENT_QUOTES, 'UTF-8'); ?>"
-          aria-label="<?php echo htmlspecialchars($kicker . 'の画面を拡大表示', ENT_QUOTES, 'UTF-8'); ?>"
-        >
-          <span class="grade-capture-card__frame">
-            <img src="<?php echo htmlspecialchars($src, ENT_QUOTES, 'UTF-8'); ?>" alt="<?php echo htmlspecialchars($alt, ENT_QUOTES, 'UTF-8'); ?>" class="speaking-example__img" width="1024" height="638" loading="lazy" decoding="async">
-          </span>
-          <span class="grade-capture-card__zoom-hint" aria-hidden="true">拡大</span>
-        </button>
+      <?php if ($frames !== []): ?>
+      <div class="speaking-example__media<?php echo count($frames) > 1 ? ' speaking-example__media--pair' : ''; ?>">
+        <?php foreach ($frames as $frame): ?>
+        <figure class="speaking-example__shot<?php echo $frame['phone'] ? ' speaking-example__shot--phone' : ''; ?>">
+          <?php if ($frame['label'] !== ''): ?>
+          <p class="speaking-example__device"><?php echo htmlspecialchars($frame['label'], ENT_QUOTES, 'UTF-8'); ?></p>
+          <?php endif; ?>
+          <button
+            type="button"
+            class="grade-capture-card__zoom"
+            data-grade-lightbox="<?php echo htmlspecialchars($frame['src'], ENT_QUOTES, 'UTF-8'); ?>"
+            data-grade-lightbox-caption="<?php echo htmlspecialchars($frame['label'] !== '' ? $frame['label'] . 'の' . $kicker : $kicker, ENT_QUOTES, 'UTF-8'); ?>"
+            data-grade-lightbox-alt="<?php echo htmlspecialchars($frame['alt'], ENT_QUOTES, 'UTF-8'); ?>"
+            aria-label="<?php echo htmlspecialchars(($frame['label'] !== '' ? $frame['label'] . 'の' : '') . $kicker . 'の画面を拡大表示', ENT_QUOTES, 'UTF-8'); ?>"
+          >
+            <span class="grade-capture-card__frame">
+              <img src="<?php echo htmlspecialchars($frame['src'], ENT_QUOTES, 'UTF-8'); ?>" alt="<?php echo htmlspecialchars($frame['alt'], ENT_QUOTES, 'UTF-8'); ?>" class="speaking-example__img" width="<?php echo (int) $frame['width']; ?>" height="<?php echo (int) $frame['height']; ?>" loading="lazy" decoding="async">
+            </span>
+            <span class="grade-capture-card__zoom-hint" aria-hidden="true">拡大</span>
+          </button>
+        </figure>
+        <?php endforeach; ?>
         <?php if ($caption !== ''): ?>
-        <figcaption class="speaking-example__caption"><?php echo br_after_period(htmlspecialchars($caption, ENT_QUOTES, 'UTF-8')); ?></figcaption>
+        <p class="speaking-example__caption"><?php echo br_after_period(htmlspecialchars($caption, ENT_QUOTES, 'UTF-8')); ?></p>
         <?php endif; ?>
-      </figure>
+      </div>
       <?php endif; ?>
       <div class="speaking-example__body writing-stack">
         <?php if ($kicker !== ''): ?>
         <p class="speaking-example__kicker"><?php echo htmlspecialchars($kicker); ?></p>
         <?php endif; ?>
-        <?php if ($src === '' && $caption !== ''): ?>
+        <?php if ($frames === [] && $caption !== ''): ?>
         <p class="speaking-example__caption"><?php echo br_after_period(htmlspecialchars($caption, ENT_QUOTES, 'UTF-8')); ?></p>
         <?php endif; ?>
         <?php if ($question !== ''): ?>

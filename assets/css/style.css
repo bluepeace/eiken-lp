@@ -4080,6 +4080,29 @@ body.is-lightbox-locked {
   height: auto;
 }
 
+.speaking-example__media {
+  min-width: 0;
+}
+
+.speaking-example__media--pair {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.85rem;
+}
+
+.speaking-example__device {
+  margin: 0 0 0.4rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #64748b;
+}
+
+.speaking-example__shot--phone {
+  width: min(100%, 13rem);
+}
+
 .speaking-cap-grid,
 .speaking-part-grid,
 .speaking-point-grid,

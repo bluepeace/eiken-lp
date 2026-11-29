@@ -1970,8 +1970,8 @@ function grade_content_all(): array
                 'vocab_note' => '想定語彙は約1,300〜1,600語レベル。基本動詞・疑問詞・日常場面の語を優先します。',
                 'points' => $wordCommonPoints,
                 'images' => [
-                    ['key' => 'word-1', 'caption' => '4択で意味を選ぶ'],
-                    ['key' => 'word-2', 'caption' => '正誤と解説がその場で表示'],
+                    ['key' => 'word-1', 'caption' => '4択で意味を選ぶ。選んだ直後に正解が緑になる'],
+                    ['key' => 'word-2', 'caption' => '別の問題。正解の位置は毎回変わる'],
                     ['key' => 'word-3', 'caption' => '履歴で弱点だけ復習'],
                 ],
             ],

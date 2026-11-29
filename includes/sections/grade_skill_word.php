@@ -16,6 +16,29 @@ if (!$skill) {
     return;
 }
 $images = $skill['images'] ?? [];
+$grade_dir = __DIR__ . '/../../assets/images/grade/' . $grade . '/';
+$has_own = false;
+foreach ($images as $img) {
+    $key = (string) ($img['key'] ?? '');
+    foreach (['.webp', '.jpg', '.png'] as $ext) {
+        if ($key !== '' && is_file($grade_dir . $key . $ext)) {
+            $has_own = true;
+            break 2;
+        }
+    }
+}
+if ($has_own) {
+    $images = array_values(array_filter($images, static function ($img) use ($grade_dir): bool {
+        $key = (string) ($img['key'] ?? '');
+        foreach (['.webp', '.jpg', '.png'] as $ext) {
+            if ($key !== '' && is_file($grade_dir . $key . $ext)) {
+                return true;
+            }
+        }
+        return false;
+    }));
+}
+$word_cols = min(4, max(2, count($images) ?: 2));
 ?>
 <section id="grade-skill-word" class="grade-skill-section border-t border-slate-100 bg-slate-50/50 px-4 py-16 sm:py-20" aria-labelledby="grade-word-heading">
   <div class="lp-container">
@@ -39,7 +62,7 @@ $images = $skill['images'] ?? [];
     </ul>
     <?php endif; ?>
 
-    <div class="grade-capture-grid grade-capture-grid--3 mt-10 sm:mt-12">
+    <div class="grade-capture-grid grade-capture-grid--<?php echo (int) $word_cols; ?> mt-10 sm:mt-12">
       <?php foreach ($images as $img):
           $key = (string) ($img['key'] ?? '');
           $caption = (string) ($img['caption'] ?? '');
