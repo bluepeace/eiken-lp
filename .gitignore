@@ -21,6 +21,9 @@ desktop.ini
 # RSS キャッシュ
 cache/
 
+# Tailwind のビルド依存（生成物 assets/css/tailwind.css はコミットする）
+node_modules/
+
 # WordPress（Git管理外）
 blog/
 # デプロイ時に scripts/build-sitemap-lastmod.php が作る

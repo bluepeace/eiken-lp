@@ -13,7 +13,7 @@
 ## 技術構成
 
 - **PHP** で共通部品（ヘッダー・フッター・各セクション）を `include` し、メンテナンスしやすく構成
-- **Tailwind CSS（CDN）** で既存TOPのデザインを再現（ビルド不要）
+- **Tailwind CSS** は本番用にビルド済み（`npm run build:css`）。クラスを足したあとは再ビルドする
 - **SEO**: canonical・meta description・OGP・JSON-LD（WebApplication）を `config.php` と `includes/head.php` で一元管理
 
 ## ページ一覧
@@ -78,6 +78,7 @@ eiken-lp/
 │       └── cta.php
 ├── assets/
 │   ├── css/style.css
+│   ├── css/tailwind.css
 │   └── images/logo-aiken.png
 └── README.md
 ```

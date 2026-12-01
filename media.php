@@ -321,7 +321,13 @@ include __DIR__ . '/includes/header.php';
           <h3 class="mp-h3">Androidアプリ</h3>
           <p class="mp-body">Android は Google Play から入手できます。</p>
           <a class="mp-access__badge" href="<?php echo mp_e(lp_play_store_url()); ?>" target="_blank" rel="noopener noreferrer">
-            <img src="/assets/images/badge-google-play.png" alt="Google Play で手に入れよう" width="135" height="40">
+            <?php echo lp_picture([
+                'src' => '/assets/images/badge-google-play.png',
+                'alt' => 'Google Play で手に入れよう',
+                'width' => 135,
+                'height' => 40,
+                'loading' => 'lazy',
+            ]); ?>
           </a>
         </div>
       </div>

@@ -46,12 +46,14 @@ if ($store_on_hero) {
       target="_blank"
       rel="noopener noreferrer"
     >
-      <img
-        src="/assets/images/badge-google-play.png"
-        alt="Google Play で手に入れよう"
-        width="135"
-        height="40"
-      >
+      <?php echo lp_picture([
+          'src' => '/assets/images/badge-google-play.png',
+          'alt' => 'Google Play で手に入れよう',
+          'width' => 135,
+          'height' => 40,
+          'loading' => $store_on_hero ? 'eager' : 'lazy',
+          'decoding' => 'async',
+      ]); ?>
     </a>
     <?php else: ?>
     <p class="store-cta__soon">
