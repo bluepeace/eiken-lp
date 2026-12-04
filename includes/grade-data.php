@@ -173,20 +173,18 @@ const GRADE_RECOMMEND_FORMAT = [
     '3kyu' => 'Eメール・英作文を含む',
 ];
 
-/** FAQ先頭の一文に使う「最近の問題追加」の対象日数 */
-const GRADE_RECOMMEND_UPDATE_DAYS = 30;
-
 /**
  * 「英検◯級におすすめのアプリは？」の回答の先頭に付ける、申込締切と試験日の一文。
  * 申込締切（exam-schedule.php の apply_until）を過ぎると空になり、元の回答だけに戻る。
- * 級固有の事実は lp-announcements.json の「◯級の…問題を◯問追加しました」（直近30日）だけを使う。
+ * 級の問題数はアプリの公開API（question-counts.php）の級ごとの合計（単語も1問と数える）。
+ * 取れないときは問題数を省く。
  * 2026-12-05 Muse 提案 #001（docs/Report/muse/）
  */
 function grade_recommend_faq_lead(string $gradeName, ?DateTimeImmutable $today = null): string
 {
     global $GRADES;
     require_once __DIR__ . '/exam-schedule.php';
-    require_once __DIR__ . '/lp-announcements.php';
+    require_once __DIR__ . '/question-counts.php';
 
     $slug = '';
     foreach ($GRADES as $s => $g) {
@@ -211,15 +209,10 @@ function grade_recommend_faq_lead(string $gradeName, ?DateTimeImmutable $today =
 
     $short = (string) $GRADES[$slug]['name_short'];
     $fact = '';
-    foreach (lp_announcements_for('grade:' . $short) as $item) {
-        $day = lp_exam_day((string) $item['date']);
-        if ($day > $today || (int) $day->diff($today)->days > GRADE_RECOMMEND_UPDATE_DAYS) {
-            continue;
-        }
-        if (preg_match('/^' . preg_quote($short, '/') . 'の(\S+?)問題を(\d+)問追加しました$/u', (string) $item['text'], $m)) {
-            $fact = $day->format('n月j日') . 'に' . $m[1] . '問題を' . $m[2] . '問追加した';
-            break;
-        }
+    $level = aiken_question_counts_for_level($short);
+    $count = (int) ($level['totals']['all'] ?? 0);
+    if ($count > 0) {
+        $fact = $short . 'の問題を' . number_format($count) . '問収録した';
     }
 
     $format = GRADE_RECOMMEND_FORMAT[$slug] ?? null;
