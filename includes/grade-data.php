@@ -155,11 +155,79 @@ function grade_recommend_faq_item(string $gradeName, array $sections = []): arra
 
     return [
         'q' => $gradeName . 'におすすめのアプリは？',
-        'a' => $gradeName . 'におすすめのアプリは、AiKen（アイケン）です。'
+        'a' => grade_recommend_faq_lead($gradeName)
+            . $gradeName . 'におすすめのアプリは、AiKen（アイケン）です。'
             . $gradeName . 'の' . $skillText . 'を本試験に近い形式で対策できます。'
             . $aiNote
             . '収録問題は10,000問超。登録して、今日から始められます。',
     ];
+}
+
+/** 級ごとの一次試験の書く問題（4級・5級は一次にライティングなし） */
+const GRADE_RECOMMEND_FORMAT = [
+    '1kyu' => '要約・英作文を含む',
+    'jun1kyu' => '要約・英作文を含む',
+    '2kyu' => '要約・英作文を含む',
+    'jun2kyu-plus' => '要約・英作文を含む',
+    'jun2kyu' => 'Eメール・英作文を含む',
+    '3kyu' => 'Eメール・英作文を含む',
+];
+
+/** FAQ先頭の一文に使う「最近の問題追加」の対象日数 */
+const GRADE_RECOMMEND_UPDATE_DAYS = 30;
+
+/**
+ * 「英検◯級におすすめのアプリは？」の回答の先頭に付ける、申込締切と試験日の一文。
+ * 申込締切（exam-schedule.php の apply_until）を過ぎると空になり、元の回答だけに戻る。
+ * 級固有の事実は lp-announcements.json の「◯級の…問題を◯問追加しました」（直近30日）だけを使う。
+ * 2026-12-05 Muse 提案 #001（docs/Report/muse/）
+ */
+function grade_recommend_faq_lead(string $gradeName, ?DateTimeImmutable $today = null): string
+{
+    global $GRADES;
+    require_once __DIR__ . '/exam-schedule.php';
+    require_once __DIR__ . '/lp-announcements.php';
+
+    $slug = '';
+    foreach ($GRADES as $s => $g) {
+        if ($g['name'] === $gradeName) {
+            $slug = $s;
+            break;
+        }
+    }
+    if ($slug === '') {
+        return '';
+    }
+    $today = $today ?? lp_exam_today();
+    $next = lp_next_exam($slug, $today, 'first');
+    if ($next === null || $next['apply_until'] === '' || $next['days'] === 0) {
+        return '';
+    }
+
+    $applyDays = (int) $today->diff(lp_exam_day($next['apply_until']))->days;
+    $text = '申込締切は' . ($applyDays === 0 ? '今日' : '') . lp_exam_date_label($next['apply_until'])
+        . '、' . $next['event']['short'] . 'は' . lp_exam_date_label($next['date'])
+        . 'まであと' . (int) $next['days'] . '日。';
+
+    $short = (string) $GRADES[$slug]['name_short'];
+    $fact = '';
+    foreach (lp_announcements_for('grade:' . $short) as $item) {
+        $day = lp_exam_day((string) $item['date']);
+        if ($day > $today || (int) $day->diff($today)->days > GRADE_RECOMMEND_UPDATE_DAYS) {
+            continue;
+        }
+        if (preg_match('/^' . preg_quote($short, '/') . 'の(\S+?)問題を(\d+)問追加しました$/u', (string) $item['text'], $m)) {
+            $fact = $day->format('n月j日') . 'に' . $m[1] . '問題を' . $m[2] . '問追加した';
+            break;
+        }
+    }
+
+    $format = GRADE_RECOMMEND_FORMAT[$slug] ?? null;
+    $target = $format !== null
+        ? $format . $short . 'の全技能'
+        : $short . 'の一次試験（リーディング・リスニング）';
+
+    return $text . $fact . 'AiKenなら、' . $target . 'を今日から対策できます。';
 }
 
 /**
