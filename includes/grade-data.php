@@ -175,7 +175,7 @@ const GRADE_RECOMMEND_FORMAT = [
 
 /**
  * 「英検◯級におすすめのアプリは？」の回答の先頭に付ける、申込締切と試験日の一文。
- * 申込締切（exam-schedule.php の apply_until）を過ぎると空になり、元の回答だけに戻る。
+ * 申込の受付中だけ出す。受付開始前と申込締切（exam-schedule.php の apply_until）の後は空になり、元の回答だけに戻る。
  * 級の問題数はアプリの公開API（question-counts.php）の級ごとの合計（単語も1問と数える）。
  * 取れないときは問題数を省く。
  * 2026-12-05 Muse 提案 #001（docs/Report/muse/）
@@ -198,7 +198,7 @@ function grade_recommend_faq_lead(string $gradeName, ?DateTimeImmutable $today =
     }
     $today = $today ?? lp_exam_today();
     $next = lp_next_exam($slug, $today, 'first');
-    if ($next === null || $next['apply_until'] === '' || $next['days'] === 0) {
+    if ($next === null || $next['apply_until'] === '' || $next['apply_from'] !== '' || $next['days'] === 0) {
         return '';
     }
 

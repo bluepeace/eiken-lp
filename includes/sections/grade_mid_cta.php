@@ -45,7 +45,7 @@ $secondary_href = (string) ($mid['secondary_href'] ?? '');
         <?php endif; ?>
         <?php echo htmlspecialchars(lp_exam_dates_text($mid_exam['event'])); ?>
         <?php if ($mid_exam['apply_until'] !== ''): ?>
-        ／申込締切 <?php echo htmlspecialchars(lp_exam_date_label($mid_exam['apply_until'])); ?>
+        ／<?php echo htmlspecialchars(lp_exam_apply_text($mid_exam)); ?>
         <?php endif; ?>
       </li>
       <?php endif; ?>

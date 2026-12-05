@@ -39,7 +39,7 @@ $lp_exam_weeks = lp_exam_weeks_left($lp_exam);
   <p class="mt-0.5 text-xs text-slate-600">
     <?php echo htmlspecialchars($lp_exam_event['name'] . '　' . lp_exam_dates_text($lp_exam_event)); ?>
     <?php if ($lp_exam['apply_until'] !== ''): ?>
-    <br>申込締切 <?php echo htmlspecialchars(lp_exam_date_label($lp_exam['apply_until'])); ?>（個人申込）
+    <br><?php echo htmlspecialchars(lp_exam_apply_text($lp_exam)); ?>（個人申込）
     <?php endif; ?>
   </p>
 </div>
