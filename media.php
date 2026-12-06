@@ -1,7 +1,7 @@
 <?php
 /**
  * メディア向けサービス紹介（/media）
- * 本文はこの1ファイルに集約。料金の金額は書かず、料金ページへ誘導する。
+ * 本文はこの1ファイルに集約。料金表は LP と同じ部品を使う。
  * 見た目のルール（幅・文字・色・角丸・余白）は style.css の「メディア向けページ」にまとめている。
  */
 declare(strict_types=1);
@@ -13,8 +13,6 @@ require_once __DIR__ . '/includes/buddy-data.php';
 $canonical = rtrim(SITE_URL, '/') . '/media';
 $og_image = asset('/assets/images/intro-app-screen.jpg');
 
-$trial_days = (int) FREE_TRIAL_DAYS;
-$limited_from = $trial_days + 1;
 $review_url = '/contact?subject=media';
 $media_email = 'info@aiken.life';
 $kit_file = __DIR__ . '/assets/media-kit/aiken-media-kit.zip';
@@ -101,18 +99,6 @@ $screens = [
         'href_label' => '使い方ガイド',
     ],
 ];
-
-$free_points = [
-    '単語は5級〜1級、文法は5級〜2級。どちらも回数の制限なし',
-    '4技能は登録から' . $trial_days . '日間、回数の制限なし',
-    $limited_from . '日目以降、4技能は1日1セット（AI添削は1日1回）',
-];
-$premium_points = [
-    '4技能を、回数の上限なく',
-    'AI採点・添削も、回数を気にせず',
-    'どの級も同じ料金（級ごとの追加料金なし）',
-];
-$campaign = open_campaign_active();
 
 include __DIR__ . '/includes/header.php';
 ?>
@@ -264,34 +250,8 @@ include __DIR__ . '/includes/header.php';
         <p class="section-badge" aria-hidden="true">PLANS</p>
         <h2 id="plans-heading" class="mp-h2">まず無料で、続けるならプレミアム</h2>
       </div>
-      <div class="mp-grid mp-grid--2 mp-content">
-        <div class="mp-card mp-plan">
-          <h3 class="mp-h3">Freeプラン</h3>
-          <p class="mp-plan__price">0円</p>
-          <p class="mp-plan__sub">カード登録なしで始められます</p>
-          <ul class="mp-plan__list">
-            <?php foreach ($free_points as $point): ?>
-            <li><?php echo mp_e($point); ?></li>
-            <?php endforeach; ?>
-          </ul>
-        </div>
-        <div class="mp-card mp-plan mp-plan--premium">
-          <div class="mp-plan__head">
-            <h3 class="mp-h3">プレミアムプラン</h3>
-            <?php if ($campaign): ?><span class="mp-plan__badge">OPEN記念価格</span><?php endif; ?>
-          </div>
-          <p class="mp-plan__price"><?php echo mp_e(monthly_price_label(false)); ?><small>（税込）</small></p>
-          <?php if ($campaign): ?>
-          <p class="mp-plan__sub"><strong><?php echo mp_e(open_campaign_keep_note()); ?></strong>です。翌月からの新規申し込みは、定価の<?php echo mp_e(monthly_price_regular_label(false)); ?>になる予定です。</p>
-          <?php else: ?>
-          <p class="mp-plan__sub">学習を始めてから、アプリ内で申し込めます</p>
-          <?php endif; ?>
-          <ul class="mp-plan__list">
-            <?php foreach ($premium_points as $point): ?>
-            <li><?php echo mp_e($point); ?></li>
-            <?php endforeach; ?>
-          </ul>
-        </div>
+      <div class="mp-content">
+        <?php include __DIR__ . '/includes/sections/plan_card.php'; ?>
       </div>
       <p class="mp-note">価格はすべて税込です。料金は変更になる場合があります。最新の料金は<a class="mp-link" href="/plan">料金ページ</a>をご覧ください。お支払いは、Web版がクレジットカード（Stripe）、アプリ版が各ストアのアプリ内課金です（<a class="mp-link" href="/tokushoho">特定商取引法に基づく表記</a>）。</p>
     </div>

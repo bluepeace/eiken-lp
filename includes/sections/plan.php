@@ -12,11 +12,7 @@ $plan_heading_id = $plan_heading_id ?? 'top-plan-heading';
     <div class="mx-auto max-w-3xl text-center">
       <p class="section-badge section-badge--center" aria-hidden="true">PLAN</p>
       <h2 id="<?php echo htmlspecialchars($plan_heading_id); ?>" class="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl"><?php echo $plan_heading; ?></h2>
-      <?php if (!empty($plan_lead)): ?>
-      <p class="mt-3 text-slate-600"><?php echo br_after_period($plan_lead); ?></p>
-      <?php else: ?>
-      <p class="mt-3 text-slate-600"><?php echo br_after_period('Freeプランは追加料金なし。単語と、5級から2級の文法は回数の制限なく続けられます。リーディング・リスニング・ライティング・スピーキングも、毎日少しずつ無料で使えます。制限なく進めるときはプレミアムプランです。'); ?></p>
-      <?php endif; ?>
+      <p class="mt-3 text-slate-600"><?php echo br_after_period('無料とプレミアムの違いは、このページの技能ごとの回数です。'); ?></p>
     </div>
     <div class="mx-auto mt-10 max-w-5xl sm:mt-12">
       <?php

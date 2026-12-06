@@ -472,6 +472,17 @@ function open_campaign_keep_note(): string {
     return open_campaign_end_label() . 'までに申し込むと、解約しない限りずっと' . monthly_price_label(false) . 'のまま';
 }
 
+/** 今月中に入ると、解約するまで記念価格が続く、という一文 */
+function open_campaign_pitch(): string {
+    return open_campaign_end_label() . 'までにプレミアムに入ると、解約するまで' . monthly_price_label(false) . '。1月からの新規は' . monthly_price_regular_label(false) . 'です。';
+}
+
+/** 記念価格を30日で割った、1日あたりの目安 */
+function monthly_price_per_day_label(): string {
+    $per = (int) round(MONTHLY_PRICE / 30);
+    return '1日あたり約' . $per . '円';
+}
+
 /** 例: 2026年12月31日 */
 function open_campaign_end_label(): string {
     $ts = strtotime(OPEN_CAMPAIGN_END);
