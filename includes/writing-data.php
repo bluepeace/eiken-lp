@@ -61,7 +61,7 @@ function writing_meta(array $grade, array $content): array
     $tail = (string) ($content['meta_tail'] ?? '英作文をAI添削');
     return [
         'title' => $name . 'ライティング対策アプリ｜' . $tail . '｜' . SITE_NAME,
-        'description' => (string) ($content['description'] ?? ''),
+        'description' => open_campaign_meta_lead() . (string) ($content['description'] ?? ''),
         'og_type' => 'website',
         'robots' => '',
         'omit_jsonld' => false,

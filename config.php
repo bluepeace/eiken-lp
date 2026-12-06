@@ -232,9 +232,10 @@ function get_grade_meta(string $level): array {
         return get_page_meta('top');
     }
     $title = $g['title'] ?? ($g['name'] . '対策アプリ｜' . SITE_NAME . '（' . SITE_READING . '）');
+    $lead = in_array($level, OPEN_CAMPAIGN_META_SKIP_GRADES, true) ? '' : open_campaign_meta_lead();
     return [
         'title' => $title,
-        'description' => $g['description'],
+        'description' => $lead . $g['description'],
         'og_type' => 'website',
         'robots' => '',
         'omit_jsonld' => false,
@@ -476,6 +477,26 @@ function open_campaign_keep_note(): string {
 function open_campaign_pitch(): string {
     return open_campaign_end_label() . 'までにプレミアムに入ると、解約するまで' . monthly_price_label(false) . '。1月からの新規は' . monthly_price_regular_label(false) . 'です。';
 }
+
+/**
+ * 検索の説明文（meta description）の先頭に付ける一文。記念価格の期間中だけ返し、終わると空。
+ * 説明文の後ろは検索結果で切れやすいので、先頭に短く置く。
+ * 例: プレミアムは12/31までの入会で、解約するまで月額980円。
+ */
+function open_campaign_meta_lead(): string {
+    if (!open_campaign_active()) {
+        return '';
+    }
+    $ts = strtotime(OPEN_CAMPAIGN_END);
+    $end = $ts ? date('n/j', $ts) : OPEN_CAMPAIGN_END;
+    return 'プレミアムは' . $end . 'までの入会で、解約するまで' . monthly_price_label(false) . '。';
+}
+
+/**
+ * 11/28 にタイトルを変えて効果測定中の級LP。説明文も変えると CTR の比較が崩れるので、記念価格の一文を付けない。
+ * 測定の判断（2026-12-20前後）が済んだら外してよい。
+ */
+const OPEN_CAMPAIGN_META_SKIP_GRADES = ['jun1kyu', 'jun2kyu', '3kyu'];
 
 /** 記念価格を30日で割った、1日あたりの目安 */
 function monthly_price_per_day_label(): string {

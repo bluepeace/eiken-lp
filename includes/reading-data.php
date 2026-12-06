@@ -65,7 +65,7 @@ function reading_meta(array $grade, array $content): array
     $tail = (string) ($content['meta_tail'] ?? '短文・長文');
     return [
         'title' => $name . 'リーディング対策｜' . $tail . '｜' . SITE_NAME,
-        'description' => (string) ($content['description'] ?? ''),
+        'description' => open_campaign_meta_lead() . (string) ($content['description'] ?? ''),
         'og_type' => 'website',
         'robots' => '',
         'omit_jsonld' => false,

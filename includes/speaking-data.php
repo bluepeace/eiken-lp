@@ -76,7 +76,7 @@ function speaking_meta(array $grade, array $content): array
     $name = (string) ($grade['name'] ?? '英検');
     return [
         'title' => $name . 'スピーキングの面接・二次試験｜英検対策アプリ｜' . SITE_NAME,
-        'description' => (string) ($content['description'] ?? ''),
+        'description' => open_campaign_meta_lead() . (string) ($content['description'] ?? ''),
         'og_type' => 'website',
         'robots' => '',
         'omit_jsonld' => false,
