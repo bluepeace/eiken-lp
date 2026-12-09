@@ -29,6 +29,25 @@
         <a class="inline-flex items-center justify-center gap-2 rounded-full bg-[#50c2cb] px-10 py-4 text-[21px] font-semibold text-white shadow-lg shadow-[#50c2cb]/25 transition hover:bg-[#46adb5] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#50c2cb]/60 focus-visible:ring-offset-2" href="<?php echo htmlspecialchars(lp_signup_url('hero'), ENT_QUOTES, 'UTF-8'); ?>"><?php echo lp_start_cta_inner('h-5 w-5'); ?></a>
       </div>
       <?php
+      // 登録を決めかねている人向けの第2の入口（2026-12-09 集客施策 §4）。pid=lp_top_hero_trial
+      // 3級以上は英作文の添削1回、4級・5級は英作文がないので単語テスト。
+      require_once __DIR__ . '/../writing-data.php';
+      require_once __DIR__ . '/../vocabulary-data.php';
+      ?>
+      <div class="hero-trial">
+        <p class="hero-trial__label">登録なしで1回試す</p>
+        <ul class="hero-trial__grades">
+          <?php foreach ($GRADES as $hero_trial_slug => $hero_trial_grade):
+              $hero_trial_href = in_array($hero_trial_slug, ['4kyu', '5kyu'], true)
+                  ? vocabulary_try_url($hero_trial_slug)
+                  : writing_try_url($hero_trial_slug);
+          ?>
+          <li><a class="hero-trial__grade" href="<?php echo htmlspecialchars(lp_app_link($hero_trial_href, 'hero_trial'), ENT_QUOTES, 'UTF-8'); ?>"><?php echo htmlspecialchars((string) $hero_trial_grade['name_short']); ?></a></li>
+          <?php endforeach; ?>
+        </ul>
+        <p class="hero-trial__note">3級以上は英作文のAI添削、4級・5級は単語テスト</p>
+      </div>
+      <?php
       $store_align = 'start';
       $store_on_hero = true;
       include __DIR__ . '/../store-cta.php';
