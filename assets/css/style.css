@@ -2211,6 +2211,19 @@ img[loading="lazy"] {
   text-align: center;
 }
 
+.plan-offer__trial {
+  margin-top: 0.75rem;
+  color: #2a9aa3;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.plan-offer__trial:hover {
+  color: #1f7a82;
+}
+
 /* ========== お知らせ ========== */
 .news-section {
   background-color: #fff;

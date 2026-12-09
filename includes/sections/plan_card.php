@@ -64,6 +64,10 @@ $plan_button_class = 'inline-flex w-full max-w-md items-center justify-center ga
     <?php else: ?>
     <p class="plan-offer__after"><?php echo br_after_period('このボタンでは課金されません。プレミアムは、学習を始めてからアプリ内で申し込めます。'); ?></p>
     <?php endif; ?>
+    <?php if (($page ?? '') === 'top'): ?>
+    <?php /* 登録をためらう人向けの第2の入口（Muse #003）。pid=lp_top_trial */ ?>
+    <a class="plan-offer__trial" href="<?php echo htmlspecialchars(lp_app_link(rtrim(APP_URL, '/') . '/try/writing/2kyu', 'trial'), ENT_QUOTES, 'UTF-8'); ?>">登録なしで1回だけ試す（2級の英作文・AI添削つき）</a>
+    <?php endif; ?>
   </div>
 </div>
 <p class="mt-6 text-center text-xs leading-relaxed text-slate-500"><?php echo br_after_period($plan_price_note); ?></p>
