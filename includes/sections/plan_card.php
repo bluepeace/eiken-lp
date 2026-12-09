@@ -12,16 +12,22 @@ $show_open_campaign = open_campaign_active();
 $plan_button_class = 'inline-flex w-full max-w-md items-center justify-center gap-2 rounded-full bg-[#50c2cb] px-8 py-4 text-lg font-semibold text-white shadow-lg shadow-[#50c2cb]/25 transition hover:bg-[#46adb5] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#50c2cb]/60 focus-visible:ring-offset-2';
 ?>
 <div class="plan-offer">
-  <div class="plan-offer__price<?php echo $show_open_campaign ? ' plan-offer__price--campaign' : ''; ?>">
-    <?php if ($show_open_campaign): ?>
-    <p class="plan-campaign__badge">OPEN記念価格</p>
-    <p class="plan-offer__regular">定価 <?php echo htmlspecialchars(monthly_price_regular_label()); ?></p>
-    <p class="plan-offer__amount"><?php echo htmlspecialchars(monthly_price_label(false)); ?><span>（税込）</span></p>
-    <p class="plan-offer__day"><?php echo htmlspecialchars(monthly_price_per_day_label()); ?></p>
-    <p class="plan-offer__pitch"><?php echo br_after_period(htmlspecialchars(open_campaign_pitch())); ?></p>
-    <?php else: ?>
-    <p class="plan-offer__amount"><?php echo htmlspecialchars(monthly_price_regular_label(false)); ?><span>（税込）</span></p>
-    <?php endif; ?>
+  <?php
+  // 先頭は無料で始められること。12月の記念価格は、その下に小さく（2026-12-09 集客施策 §2）。
+  // 1級・準1級に文法はない。
+  $plan_free_skills = in_array($plan_grade, ['1kyu', 'jun1kyu'], true) ? '単語' : '単語と文法';
+  ?>
+  <div class="plan-offer__price">
+    <p class="plan-offer__free">登録は無料</p>
+    <p class="plan-offer__free-sub"><?php echo br_after_period(htmlspecialchars($plan_free_skills . 'は、回数の制限なく使えます。登録から' . (int) FREE_TRIAL_DAYS . '日間は、ほかの技能も回数の制限がありません。', ENT_QUOTES, 'UTF-8')); ?></p>
+    <div class="plan-offer__premium">
+      <?php if ($show_open_campaign): ?>
+      <p class="plan-offer__premium-price">プレミアム <?php echo htmlspecialchars(monthly_price_label()); ?><span>定価 <?php echo htmlspecialchars(monthly_price_regular_label(false)); ?></span></p>
+      <p class="plan-offer__premium-note"><?php echo htmlspecialchars(open_campaign_pitch()); ?></p>
+      <?php else: ?>
+      <p class="plan-offer__premium-price">プレミアム <?php echo htmlspecialchars(monthly_price_regular_label()); ?></p>
+      <?php endif; ?>
+    </div>
   </div>
 
   <div class="plan-compare-wrap">

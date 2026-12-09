@@ -2042,6 +2042,52 @@ img[loading="lazy"] {
   border: 1px solid #f3c38a;
 }
 
+.plan-offer__free {
+  margin: 0;
+  color: #0f172a;
+  font-size: 2.25rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.plan-offer__free-sub {
+  margin: 0.6rem 0 0;
+  color: #334155;
+  font-size: 0.95rem;
+  line-height: 1.7;
+}
+
+.plan-offer__premium {
+  margin: 1.1rem auto 0;
+  padding: 0.75rem 1rem;
+  border-radius: 0.85rem;
+  background: #fff8ef;
+  border: 1px solid #f3d3a8;
+}
+
+.plan-offer__premium-price {
+  margin: 0;
+  color: #0f172a;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.plan-offer__premium-price span {
+  margin-left: 0.5rem;
+  color: #94a3b8;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  text-decoration: line-through;
+}
+
+.plan-offer__premium-note {
+  margin: 0.3rem 0 0;
+  color: #9a3412;
+  font-size: 0.8125rem;
+  line-height: 1.6;
+}
+
 .plan-offer__regular {
   margin: 0.85rem 0 0;
   color: #94a3b8;
