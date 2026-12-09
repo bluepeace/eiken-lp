@@ -1,6 +1,54 @@
 {
-  "reviewedThrough": "2026-11-28",
+  "reviewedThrough": "2026-11-30",
   "items": [
+    {
+      "id": "2026-11-30-3kyu-listening-p2-p3",
+      "date": "2026-11-30",
+      "text": "3級リスニング第2部と第3部に、本番に近い問題を50問ずつ追加しました",
+      "places": [
+        "grade:3級",
+        "3級:listening"
+      ]
+    },
+    {
+      "id": "2026-11-30-free-count-on-answer",
+      "date": "2026-11-30",
+      "text": "無料プランで、問題を開いて内容を確かめるだけでは数えず、最初に解答した時点でその日の1セットとして数えるようにしました",
+      "places": [
+        "general",
+        "1級:reading",
+        "準1級:reading",
+        "2級:reading",
+        "準2級プラス:reading",
+        "準2級:reading",
+        "3級:reading",
+        "4級:reading",
+        "5級:reading",
+        "1級:listening",
+        "準1級:listening",
+        "2級:listening",
+        "準2級プラス:listening",
+        "準2級:listening",
+        "3級:listening",
+        "4級:listening",
+        "5級:listening",
+        "1級:speaking",
+        "準1級:speaking",
+        "2級:speaking",
+        "準2級プラス:speaking",
+        "準2級:speaking",
+        "3級:speaking"
+      ]
+    },
+    {
+      "id": "2026-11-29-3kyu-listening-p1-50",
+      "date": "2026-11-29",
+      "text": "3級リスニング第1部（応答文選択）に、本番に近い問題を50問追加しました。会話の場面が分かるイラスト付きです",
+      "places": [
+        "grade:3級",
+        "3級:listening"
+      ]
+    },
     {
       "id": "2026-11-28-jun1-listening-150",
       "date": "2026-11-28",
@@ -68,7 +116,7 @@
     {
       "id": "2026-11-15-grammar-grades",
       "date": "2026-11-15",
-      "text": "文法で、テーマの前に級を選べるようにしました。5級から2級まで、それぞれの級の文法を学べます",
+      "text": "文法を追加しました。5級から2級まで、受験する級の解説を読んで確認問題に取り組めます。無料プランでも回数制限なく使えます",
       "places": [
         "grade:2級",
         "2級:grammar",
@@ -82,6 +130,15 @@
         "4級:grammar",
         "grade:5級",
         "5級:grammar"
+      ]
+    },
+    {
+      "id": "2026-11-11-2kyu-long-fill-17",
+      "date": "2026-11-11",
+      "text": "2級のリーディングに、長文の語句空所補充を17長文追加しました",
+      "places": [
+        "grade:2級",
+        "2級:reading"
       ]
     },
     {
@@ -103,6 +160,15 @@
       "text": "登録のあと、そのまま単語の1セットを始められるようにしました",
       "places": [
         "general"
+      ]
+    },
+    {
+      "id": "2026-11-08-1kyu-speaking-10",
+      "date": "2026-11-08",
+      "text": "1級のスピーキング問題を10題追加しました",
+      "places": [
+        "grade:1級",
+        "1級:speaking"
       ]
     },
     {
@@ -207,6 +273,29 @@
         "3級:listening",
         "4級:listening",
         "5級:listening"
+      ]
+    },
+    {
+      "id": "2026-11-03-reading-review-mobile",
+      "date": "2026-11-03",
+      "text": "スマートフォンアプリでも、リーディングの長文問題の答え合わせ後に解説を確認できるようにしました",
+      "places": [
+        "1級:reading",
+        "準1級:reading",
+        "2級:reading",
+        "準2級プラス:reading",
+        "準2級:reading",
+        "3級:reading",
+        "4級:reading",
+        "5級:reading"
+      ]
+    },
+    {
+      "id": "2026-11-02-android-google-play",
+      "date": "2026-11-02",
+      "text": "Androidアプリを Google Play で公開しました。Androidのスマートフォンでも、アプリから学習を続けられます",
+      "places": [
+        "general"
       ]
     },
     {
