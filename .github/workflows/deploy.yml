@@ -12,6 +12,7 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
         with:
+          persist-credentials: false
           fetch-depth: 0 # サイトマップの lastmod をコミット日から作るので、履歴を全部取る
 
       - name: Build sitemap lastmod
@@ -24,6 +25,5 @@ jobs:
           username: ${{ secrets.USERNAME }}
           port: ${{ secrets.PORT }}
           key: ${{ secrets.SSH_PRIVATE_KEY }}
-          source: "." # リポジトリのすべてのファイルを送る
-          exclude: ".git/,.github/" # 送信しないフォルダを除外
+          source: ".htaccess,robots.txt,*.php,assets,includes"
           target: "~/public_html/aiken.life" # ★ここをConoHa WINGの公開フォルダ名に変更してください
