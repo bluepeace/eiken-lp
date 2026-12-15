@@ -40,7 +40,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
 <!-- OGP -->
 <meta property="og:type" content="<?php echo htmlspecialchars($meta['og_type']); ?>">
-<meta property="og:title" content="<?php echo htmlspecialchars($meta['title']); ?>">
+<meta property="og:title" content="<?php echo htmlspecialchars($meta['og_title'] ?? $meta['title']); ?>">
 <meta property="og:description" content="<?php echo htmlspecialchars($meta['description']); ?>">
 <meta property="og:url" content="<?php echo htmlspecialchars($canonical); ?>">
 <meta property="og:locale" content="ja_JP">

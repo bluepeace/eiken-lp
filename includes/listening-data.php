@@ -54,13 +54,14 @@ function listening_shot_url(string $slug, string $key): string
 /**
  * @param array<string, mixed> $grade
  * @param array<string, mixed> $content
- * @return array{title: string, description: string, og_type: string, robots: string, omit_jsonld: bool}
+ * @return array{title: string, og_title: string, description: string, og_type: string, robots: string, omit_jsonld: bool}
  */
 function listening_meta(array $grade, array $content): array
 {
     $name = (string) ($grade['name'] ?? '英検');
     return [
-        'title' => $name . 'リスニング対策｜英検対策アプリ｜' . SITE_NAME,
+        'title' => ($content['title_name'] ?? $name) . 'リスニング対策アプリ｜' . $content['title_format'] . '、登録無料｜' . SITE_NAME,
+        'og_title' => $name . 'リスニング対策｜英検対策アプリ｜' . SITE_NAME,
         'description' => open_campaign_meta_lead() . (string) ($content['description'] ?? ''),
         'og_type' => 'website',
         'robots' => '',
@@ -151,6 +152,7 @@ function listening_content_all(): array
     $cache = [
         'jun2kyu-plus' => [
             'h1_sub' => '実践問題で聞き取り力を鍛える',
+            'title_format' => '会話・文の内容一致を各10問',
             'description' => '英検対策アプリで、英検準2級プラスのリスニングを練習。会話の内容一致と文の内容一致を、形式ごとに10問練習できます。答えたあとにスクリプトと和訳で確認します。',
             'lead' => '会話と短い英文を聞いて、4つの選択肢から答えます。聞き流しではなく、質問に答えて、そのあとスクリプトで確認する練習です。',
             'hero_lines' => [
@@ -212,6 +214,7 @@ function listening_content_all(): array
 
     $cache['2kyu'] = [
         'h1_sub' => '問題演習で聞き取り力を伸ばす',
+        'title_format' => '会話・文の内容一致を1回放送で',
         'description' => '英検対策アプリで、英検2級のリスニングを練習。2026年11月に、会話と文の内容一致を50問ずつ、計100問追加しました。答えたあとにスクリプトと和訳で確認します。',
         'lead' => '会話と説明文を聞いて、4つの選択肢から答えます。聞き流しではなく、質問に答えて、そのあとスクリプトで確認する練習です。2026年11月に、会話と文の内容一致を50問ずつ、計100問追加しました。',
         'hero_lines' => [
@@ -272,6 +275,7 @@ function listening_content_all(): array
 
     $cache['1kyu'] = [
         'h1_sub' => '実践問題で聞き取り力を鍛える',
+        'title_format' => '会話・説明文・Real-Life・インタビュー',
         'description' => '英検対策アプリで、英検1級のリスニングを練習。会話、文、Real-Life、インタビューを練習できます。答えたあとにスクリプトと和訳で確認します。',
         'lead' => '会話、説明文、Real-Life、インタビューを聞いて、4つの選択肢から答えます。聞き流しではなく、質問に答えてスクリプトで確認する練習です。',
         'hero_lines' => [
@@ -348,6 +352,8 @@ function listening_content_all(): array
 
     $cache['jun1kyu'] = [
         'h1_sub' => '実践問題で聞き取り力を鍛える',
+        'title_name' => '英検準1級（準一級）',
+        'title_format' => 'Real-Life・1回放送を本番形式で',
         'description' => '英検対策アプリで、英検準1級のリスニングを練習。2026年11月に、会話・文・Real-Lifeを50問ずつ、計150問追加しました。Real-Lifeは状況と質問を読んでから、本文を1回聞きます。',
         'lead' => '会話、説明文、Real-Lifeを聞いて答えます。Real-Lifeは、状況と質問を読んでから本文が流れます。2026年11月に、会話、文、Real-Lifeを50問ずつ、計150問追加しました。',
         'hero_lines' => [
@@ -416,6 +422,8 @@ function listening_content_all(): array
 
     $cache['jun2kyu'] = [
         'h1_sub' => '実践問題で聞き取り力を鍛える',
+        'title_name' => '英検準2級（準二級）',
+        'title_format' => '応答文・内容一致を本番形式で',
         'description' => '英検対策アプリで、英検準2級のリスニングを練習。応答文、会話、文の内容一致を各10問、放送1回で練習できます。応答文は3択です。',
         'lead' => '最後の発話への返事、会話の質問、短い英文の質問を、それぞれ10問聞きます。放送は1回です。',
         'hero_lines' => [
@@ -484,6 +492,7 @@ function listening_content_all(): array
 
     $cache['3kyu'] = [
         'h1_sub' => '実践問題で聞き取り力を鍛える',
+        'title_format' => '応答文・会話・文を本番形式で',
         'description' => '英検対策アプリで、英検3級のリスニングを練習。応答文は1回、会話と文の内容一致は2回聞けます。身近な話題の短い会話を練習できます。',
         'lead' => 'イラストを見ながら最後の発話への返事を選び、会話と短い英文の質問に答えます。応答文は1回、会話と文は2回流れます。',
         'hero_lines' => [
@@ -552,6 +561,7 @@ function listening_content_all(): array
 
     $cache['4kyu'] = [
         'h1_sub' => '実践問題で聞き取り力を鍛える',
+        'title_format' => '応答文・会話・文を2回放送で',
         'description' => '英検対策アプリで、英検4級のリスニングを練習。応答文、会話、文の内容一致を各10問、放送2回で練習できます。答えたあとにスクリプトと和訳で確認します。',
         'lead' => 'イラストを見ながら返事を3つから選び、会話と短い英文の質問に答えます。いずれも2回聞きます。',
         'hero_lines' => [
@@ -620,6 +630,7 @@ function listening_content_all(): array
 
     $cache['5kyu'] = [
         'h1_sub' => '実践問題で聞き取り力を鍛える',
+        'title_format' => '応答文・会話・イラストを2回放送で',
         'description' => '英検対策アプリで、英検5級のリスニングを練習。応答文、会話、イラストの内容一致を各10問、放送2回で練習できます。5級に長い英文のリスニングはありません。',
         'lead' => 'イラストを見ながら返事を3つから選び、会話の質問と、絵に合う英文に答えます。いずれも2回聞きます。5級に長いパッセージはありません。',
         'hero_lines' => [

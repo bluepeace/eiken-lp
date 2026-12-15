@@ -8,6 +8,9 @@ if (!defined('SITE_NAME')) {
     require_once __DIR__ . '/../config.php';
 }
 
+const PLAN_FREE_DAILY_SETS = '1日1セット';
+const PLAN_FREE_DAILY_CORRECTIONS = '1日1回';
+
 /**
  * @return list<string>
  */
@@ -51,16 +54,16 @@ function plan_compare_rows(string $grade): array
         $add($grade === '' ? '文法（5級〜2級）' : '文法', '使い放題', '使い放題');
     }
     if (in_array('reading', $skills, true)) {
-        $add('リーディング', '1日1セット', '使い放題');
+        $add('リーディング', PLAN_FREE_DAILY_SETS, '使い放題');
     }
     if (in_array('listening', $skills, true)) {
-        $add('リスニング', '1日1セット', '使い放題');
+        $add('リスニング', PLAN_FREE_DAILY_SETS, '使い放題');
     }
     if (in_array('speaking', $skills, true)) {
-        $add('スピーキング', '1日1セット', '使い放題');
+        $add('スピーキング', PLAN_FREE_DAILY_SETS, '使い放題');
     }
     if (in_array('writing', $skills, true)) {
-        $add('ライティング', '1日1回まで添削', '回数を気にせず添削');
+        $add('ライティング', PLAN_FREE_DAILY_CORRECTIONS . 'まで添削', '回数を気にせず添削');
     }
     return $rows;
 }

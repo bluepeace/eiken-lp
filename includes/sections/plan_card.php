@@ -30,6 +30,14 @@ $plan_button_class = 'inline-flex w-full max-w-md items-center justify-center ga
     </div>
   </div>
 
+  <?php if (($page ?? '') === 'plan'): ?>
+  <section class="plan-free-summary" aria-labelledby="plan-free-heading">
+    <h2 id="plan-free-heading" class="text-xl font-bold text-slate-900">無料で、どこまで使えますか？</h2>
+    <p>AiKenは登録無料で、クレジットカードは不要です。<strong>単語と文法（5級〜2級）</strong>は、いつでも回数制限なく無料で使えます。</p>
+    <p><strong>登録から<?php echo (int) FREE_TRIAL_DAYS; ?>日間</strong>は、リーディング・リスニング・スピーキング・ライティングも回数制限なく無料です。</p>
+    <p><strong><?php echo (int) FREE_TRIAL_DAYS + 1; ?>日目以降</strong>は、リーディング・リスニング・スピーキングは各<?php echo PLAN_FREE_DAILY_SETS; ?>、ライティングのAI添削は<?php echo PLAN_FREE_DAILY_CORRECTIONS; ?>まで無料です。</p>
+  </section>
+  <?php endif; ?>
   <div class="plan-compare-wrap">
     <table class="plan-compare">
       <caption class="plan-compare__caption"><?php echo htmlspecialchars(plan_free_column_note()); ?></caption>

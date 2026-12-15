@@ -180,6 +180,8 @@ $GRADES = [
     '2kyu' => [
         'name' => '英検2級',
         'name_short' => '2級',
+        'title' => '英検2級対策アプリ｜要約・英作文のAI添削、単語・4技能、登録無料｜AiKen',
+        'og_title' => '英検2級対策アプリ｜AiKen（アイケン）',
         'description' => '英検2級対策アプリならAiKen。高校卒業レベルの単語・リーディング・リスニング・ライティング・スピーキングを本試験形式で対策。文法は1テーマ5問で確認できます。10,000問超、AI採点・添削に対応。登録してすぐ始められます。',
     ],
     'jun2kyu-plus' => [
@@ -235,6 +237,7 @@ function get_grade_meta(string $level): array {
     $lead = in_array($level, OPEN_CAMPAIGN_META_SKIP_GRADES, true) ? '' : open_campaign_meta_lead();
     return [
         'title' => $title,
+        'og_title' => $g['og_title'] ?? $title,
         'description' => $lead . $g['description'],
         'og_type' => 'website',
         'robots' => '',
