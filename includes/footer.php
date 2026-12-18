@@ -130,6 +130,7 @@ include __DIR__ . '/breadcrumbs.php';
       <nav class="site-footer__col" aria-label="関連">
         <p class="site-footer__col-title">関連</p>
         <ul class="site-footer__list">
+          <li><a href="https://dict.aiken.life/" rel="noopener noreferrer" target="_blank">マメの英検単語帳</a></li>
           <li><a href="https://www.youtube.com/@aiken.english" rel="noopener noreferrer" target="_blank">AiKen公式YouTube</a></li>
           <li><a href="https://note.com/wu_moriyama/m/mc163c29fa30b" rel="noopener noreferrer" target="_blank">noteマガジン</a></li>
           <li><a href="https://bluepiece.me/" rel="noopener noreferrer" target="_blank">bluepiece lab.</a></li>
