@@ -4051,6 +4051,11 @@ body.is-lightbox-locked {
   filter: brightness(0) invert(1);
 }
 
+/* クリスマスロゴは赤とサンタ衣装を残す */
+.site-footer__logo.is-xmas {
+  filter: none;
+}
+
 .site-footer__tagline {
   margin: 0;
   font-size: 0.8125rem;

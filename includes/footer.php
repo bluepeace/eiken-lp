@@ -18,11 +18,11 @@ include __DIR__ . '/breadcrumbs.php';
       <div class="site-footer__brand">
         <a class="site-footer__logo-link" href="/">
           <?php echo lp_picture([
-              'src' => lp_versioned_asset('/assets/images/logo-aiken.png'),
+              'src' => lp_versioned_asset(lp_logo_path()),
               'alt' => SITE_NAME,
               'width' => 1630,
               'height' => 524,
-              'class' => 'site-footer__logo logo',
+              'class' => 'site-footer__logo logo' . (lp_xmas_logo_active() ? ' is-xmas' : ''),
               'loading' => 'lazy',
           ]); ?>
         </a>

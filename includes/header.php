@@ -53,7 +53,7 @@ $nav_caret = '<span class="site-header__dropdown-caret" aria-hidden="true"><svg 
   <div class="lp-container site-header__inner px-4">
     <a class="flex shrink-0 items-center" href="/">
       <?php echo lp_picture([
-          'src' => lp_versioned_asset('/assets/images/logo-aiken.png'),
+          'src' => lp_versioned_asset(lp_logo_path()),
           'alt' => SITE_NAME,
           'width' => 1630,
           'height' => 524,

@@ -37,6 +37,10 @@ define('MONTHLY_PRICE_REGULAR', 1480);
 define('OPEN_CAMPAIGN_END', '2026-12-31');
 /** 無料体験日数（正式オープン以降） */
 define('FREE_TRIAL_DAYS', 5);
+/** クリスマスロゴの表示開始日（Y-m-d・日本時間・当日含む） */
+define('XMAS_LOGO_START', '2026-12-20');
+/** クリスマスロゴの表示終了日（Y-m-d・日本時間・当日含む） */
+define('XMAS_LOGO_END', '2026-12-25');
 
 require_once __DIR__ . '/includes/icons.php';
 /** 英検コラム（WordPress）REST API（更新日順） */
@@ -271,6 +275,24 @@ function grade_url(string $level): string {
 
 function asset(string $path): string {
     return rtrim(SITE_URL, '/') . '/' . ltrim($path, '/');
+}
+
+/** クリスマスロゴ期間中か（日本時間・開始日と終了日を含む） */
+function lp_xmas_logo_active(?DateTimeImmutable $now = null): bool
+{
+    $tz = new DateTimeZone('Asia/Tokyo');
+    $today = ($now ?? new DateTimeImmutable('now', $tz))->setTimezone($tz)->format('Y-m-d');
+    return $today >= XMAS_LOGO_START && $today <= XMAS_LOGO_END;
+}
+
+/** ヘッダー・フッター用ロゴ。期間中はクリスマス版、なければ通常ロゴ */
+function lp_logo_path(): string
+{
+    $xmas = '/assets/images/logo-aiken-xmas.png';
+    if (lp_xmas_logo_active() && is_file(__DIR__ . $xmas)) {
+        return $xmas;
+    }
+    return '/assets/images/logo-aiken.png';
 }
 
 /** 静的画像の更新日時を付け、Nginx / ブラウザの長期キャッシュを避ける */
