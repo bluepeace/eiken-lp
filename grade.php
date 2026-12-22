@@ -59,6 +59,7 @@ include __DIR__ . '/includes/sections/grade_target.php';
 include __DIR__ . '/includes/sections/howto.php';
 include __DIR__ . '/includes/sections/grade_faq.php';
 include __DIR__ . '/includes/sections/grade_youtube.php';
+include __DIR__ . '/includes/sections/instagram.php';
 include __DIR__ . '/includes/sections/grade_blog.php';
 include __DIR__ . '/includes/sections/lp_updates.php';
 if (!empty($grade_content['cta']) && is_array($grade_content['cta'])) {

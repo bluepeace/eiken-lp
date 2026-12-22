@@ -1316,6 +1316,133 @@ img[loading="lazy"] {
   display: none;
 }
 
+.instagram-cards {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.85rem;
+  max-width: 52rem;
+  margin: 2rem auto 0;
+  padding: 0;
+  list-style: none;
+}
+
+.instagram-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 100%;
+  padding: 1.15rem 1rem 1.25rem;
+  border: 1px solid #e2e8f0;
+  border-radius: 1.25rem;
+  background: #fff;
+  color: inherit;
+  text-align: center;
+  text-decoration: none;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+}
+
+.instagram-card:hover {
+  border-color: rgba(80, 194, 203, 0.7);
+  box-shadow: 0 12px 28px rgba(80, 194, 203, 0.16);
+  transform: translateY(-1px);
+}
+
+.instagram-card:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px #fff, 0 0 0 4px rgba(80, 194, 203, 0.6);
+}
+
+.instagram-card__media {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  width: 6.5rem;
+  height: 6.5rem;
+  padding: 0.35rem;
+  border-radius: 1rem;
+  background:
+    radial-gradient(circle at 50% 62%, rgba(80, 194, 203, 0.22) 0%, rgba(80, 194, 203, 0.08) 42%, transparent 68%),
+    linear-gradient(180deg, #f0fbfc 0%, #e8f6f8 100%);
+}
+
+.instagram-card__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+}
+
+.instagram-card__body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+}
+
+.instagram-card__grade {
+  margin-top: 0.85rem;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--aiken-brand-text);
+}
+
+.instagram-card__buddy {
+  margin-top: 0.2rem;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.instagram-card__handle {
+  margin-top: 0.2rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #50c2cb;
+}
+
+.instagram-card__cta {
+  margin-top: 0.7rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.instagram-cards--single {
+  max-width: 28rem;
+}
+
+.instagram-card--single {
+  flex-direction: row;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.15rem;
+  text-align: left;
+}
+
+.instagram-card--single .instagram-card__media {
+  flex: 0 0 auto;
+  width: 5.5rem;
+  height: 5.5rem;
+}
+
+.instagram-card--single .instagram-card__body {
+  align-items: flex-start;
+}
+
+.instagram-card--single .instagram-card__grade {
+  margin-top: 0;
+}
+
+@media (min-width: 640px) {
+  .instagram-cards:not(.instagram-cards--single) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+  }
+}
+
 /* 級別・出題形式 + 週間の使い方 */
 .grade-format__table .is-mark td {
   background: rgba(80, 194, 203, 0.10);
@@ -4243,6 +4370,17 @@ body.is-lightbox-locked {
   height: 1.5rem;
   object-fit: contain;
   object-position: center;
+}
+
+.site-footer__social-icon--buddy {
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.site-footer__social-icon--buddy img {
+  width: 2.35rem;
+  height: 2.35rem;
+  object-position: center bottom;
 }
 
 .site-footer__bottom {

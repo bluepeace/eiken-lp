@@ -8,7 +8,9 @@ require_once __DIR__ . '/reading-data.php';
 require_once __DIR__ . '/listening-data.php';
 require_once __DIR__ . '/vocabulary-data.php';
 require_once __DIR__ . '/grammar-data.php';
+require_once __DIR__ . '/instagram-data.php';
 $footer_grade_items = grade_nav_items();
+$footer_instagram_accounts = instagram_accounts();
 include __DIR__ . '/breadcrumbs.php';
 ?>
 </main>
@@ -132,6 +134,9 @@ include __DIR__ . '/breadcrumbs.php';
         <ul class="site-footer__list">
           <li><a href="https://dict.aiken.life/" rel="noopener noreferrer" target="_blank">マメの英検単語帳</a></li>
           <li><a href="https://www.youtube.com/@aiken.english" rel="noopener noreferrer" target="_blank">AiKen公式YouTube</a></li>
+          <?php foreach ($footer_instagram_accounts as $instagram_account): ?>
+          <li><a href="<?php echo htmlspecialchars($instagram_account['url']); ?>" rel="noopener noreferrer" target="_blank">Instagram <?php echo htmlspecialchars($instagram_account['grade_label']); ?>（<?php echo htmlspecialchars($instagram_account['buddy_name']); ?>）</a></li>
+          <?php endforeach; ?>
           <li><a href="https://note.com/wu_moriyama/m/mc163c29fa30b" rel="noopener noreferrer" target="_blank">noteマガジン</a></li>
           <li><a href="https://bluepiece.me/" rel="noopener noreferrer" target="_blank">bluepiece lab.</a></li>
           <li><a href="https://uchiuta.online/" rel="noopener noreferrer" target="_blank">うちうた</a></li>
@@ -158,6 +163,14 @@ include __DIR__ . '/breadcrumbs.php';
         </span>
         <span class="sr-only">AiKen公式YouTube</span>
       </a>
+      <?php foreach ($footer_instagram_accounts as $instagram_account): ?>
+      <a class="site-footer__social-link" href="<?php echo htmlspecialchars($instagram_account['url']); ?>" rel="noopener noreferrer" target="_blank" title="<?php echo htmlspecialchars('Instagram ' . $instagram_account['grade_label'] . '（' . $instagram_account['buddy_name'] . '）'); ?>">
+        <span class="site-footer__social-icon site-footer__social-icon--buddy">
+          <img alt="" width="48" height="48" src="<?php echo htmlspecialchars(lp_versioned_asset('/assets/images/buddies/' . $instagram_account['buddy'] . '.png')); ?>">
+        </span>
+        <span class="sr-only">Instagram <?php echo htmlspecialchars($instagram_account['grade_label']); ?>（<?php echo htmlspecialchars($instagram_account['buddy_name']); ?>）</span>
+      </a>
+      <?php endforeach; ?>
     </nav>
 
     <div class="site-footer__bottom">
