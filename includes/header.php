@@ -18,6 +18,8 @@ $about_nav = [
     ['label' => '使い方ガイド', 'href' => '/guide', 'current' => $current_page === 'guide'],
     ['label' => '英検合格の道', 'href' => '/study', 'current' => $current_page === 'study'],
     ['label' => '保護者の方へ', 'href' => '/parents', 'current' => $current_page === 'parents'],
+    ['label' => '学校向け英検対策', 'href' => '/school', 'current' => $current_page === 'school'],
+    ['label' => '学習塾向け英検対策', 'href' => '/juku', 'current' => $current_page === 'juku'],
     ['label' => '英検対策コンテンツ', 'href' => '/eiken/', 'current' => $current_page === 'eiken'],
 ];
 $is_about_section = false;

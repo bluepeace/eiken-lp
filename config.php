@@ -8,6 +8,21 @@ define('SITE_READING', 'アイケン');
 define('SITE_DESCRIPTION', '英検対策アプリならAiKen（アイケン）。5級〜1級を本試験形式でまとめて対策。単語・リーディング・リスニング・ライティング・スピーキングに対応。文法は5級から2級まで、回数の上限なく。10,000問超、AI採点・添削。登録してすぐ始められます。');
 define('SITE_URL', 'https://aiken.life');
 define('APP_URL', 'https://app.aiken.life');
+
+// www 付きホストは正規URLへ 301。パスとクエリ文字列はそのまま残す。
+if (PHP_SAPI !== 'cli') {
+    $aiken_request_host = strtolower((string) ($_SERVER['HTTP_HOST'] ?? ''));
+    $aiken_request_host = preg_replace('/:\d+$/', '', $aiken_request_host) ?? $aiken_request_host;
+    if ($aiken_request_host === 'www.aiken.life') {
+        $aiken_request_uri = (string) ($_SERVER['REQUEST_URI'] ?? '/');
+        if ($aiken_request_uri === '' || $aiken_request_uri[0] !== '/') {
+            $aiken_request_uri = '/' . ltrim($aiken_request_uri, '/');
+        }
+        header('Location: ' . rtrim(SITE_URL, '/') . $aiken_request_uri, true, 301);
+        exit;
+    }
+    unset($aiken_request_host, $aiken_request_uri);
+}
 /** iPhone / iPad（App Store）。LP のストア導線はここを正とする */
 define('APP_STORE_URL', 'https://apps.apple.com/jp/app/aiken/id6814042355');
 define('APP_STORE_ID', '6814042355');

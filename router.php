@@ -7,6 +7,17 @@
  */
 declare(strict_types=1);
 
+$aiken_request_host = strtolower((string) ($_SERVER['HTTP_HOST'] ?? ''));
+$aiken_request_host = preg_replace('/:\d+$/', '', $aiken_request_host) ?? $aiken_request_host;
+if ($aiken_request_host === 'www.aiken.life') {
+    $aiken_request_uri = (string) ($_SERVER['REQUEST_URI'] ?? '/');
+    if ($aiken_request_uri === '' || $aiken_request_uri[0] !== '/') {
+        $aiken_request_uri = '/' . ltrim($aiken_request_uri, '/');
+    }
+    header('Location: https://aiken.life' . $aiken_request_uri, true, 301);
+    exit;
+}
+
 $uri = rawurldecode(parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/');
 $path = __DIR__ . $uri;
 
@@ -148,6 +159,11 @@ if (preg_match('#^/school/?$#', $uri)) {
 
 if (preg_match('#^/juku/?$#', $uri)) {
     require __DIR__ . '/juku.php';
+    return true;
+}
+
+if (preg_match('#^/embed/exam-countdown/?$#', $uri)) {
+    require __DIR__ . '/embed-exam-countdown.php';
     return true;
 }
 

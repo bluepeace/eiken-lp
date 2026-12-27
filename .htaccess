@@ -6,6 +6,9 @@ DirectoryIndex index.php
 <IfModule mod_rewrite.c>
   RewriteEngine On
   RewriteBase /
+  # www 付きは正規ホストへ 301。パスとクエリ文字列はそのまま残す。app.aiken.life は対象外。
+  RewriteCond %{HTTP_HOST} ^www\.aiken\.life(?::[0-9]+)?$ [NC]
+  RewriteRule ^ https://aiken.life%{REQUEST_URI} [R=301,L]
   # 正規URLへ 301。級・技能・/eiken/ は末尾スラッシュあり、1枚ものはなし。
   # POST はフォーム送信なので、スラッシュの付け替えはしない。
   RewriteCond %{REQUEST_METHOD} !^POST$
@@ -50,6 +53,8 @@ DirectoryIndex index.php
   RewriteRule ^eiken/?$ eiken.php [L,QSA]
   RewriteRule ^school/?$ school.php [L,QSA]
   RewriteRule ^juku/?$ juku.php [L,QSA]
+  # ブログ記事向け。一次試験までの日数（検索には出さない）
+  RewriteRule ^embed/exam-countdown/?$ embed-exam-countdown.php [L,QSA]
   # 級別スピーキング（面接のある級のみ）
   RewriteRule ^(1kyu|jun1kyu|2kyu|jun2kyu-plus|jun2kyu|3kyu)/speaking/?$ speaking.php?level=$1 [L,QSA]
   # 級別ライティング（3級〜1級）

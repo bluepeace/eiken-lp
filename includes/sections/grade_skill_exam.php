@@ -99,6 +99,17 @@ $bgClass = in_array($skill_key, ['listening', 'speaking'], true) ? 'bg-slate-50/
     <p class="mt-10 text-center">
       <a class="inline-flex items-center justify-center rounded-full bg-[#50c2cb] px-8 py-3.5 text-base font-semibold text-white shadow-lg shadow-[#50c2cb]/25 transition hover:bg-[#46adb5] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#50c2cb]/60 focus-visible:ring-offset-2" href="<?php echo htmlspecialchars($writing_href); ?>"><?php echo htmlspecialchars($name_short); ?>のライティング・AI添削を詳しく見る</a>
     </p>
+        <?php
+        $trial_grade = (string) ($grade ?? '');
+        if (($page ?? '') === 'grade' && ($trial_grade === '2kyu' || $trial_grade === '3kyu')):
+            $trial_label = $trial_grade === '2kyu'
+                ? '登録なしで2級の英作文を1回添削してもらう（80〜100語・要約は含みません）'
+                : '登録なしで3級の英作文を1回添削してもらう（25〜35語）';
+            ?>
+    <p class="mt-4 text-center">
+      <a class="text-sm font-semibold text-[#007f89] underline-offset-2 hover:underline" href="<?php echo htmlspecialchars(lp_app_link(writing_try_url($trial_grade), 'trial'), ENT_QUOTES, 'UTF-8'); ?>"><?php echo htmlspecialchars($trial_label); ?></a>
+    </p>
+        <?php endif; ?>
         <?php endif; ?>
     <?php elseif ($skill_key === 'speaking'):
         require_once __DIR__ . '/../speaking-data.php';

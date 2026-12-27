@@ -9,4 +9,7 @@ Disallow: /blog/*/feed$
 Disallow: /blog/*?feed=
 Disallow: /blog/*&feed=
 
+# ブログ記事に埋め込む日程表示。検索結果には出さない
+Disallow: /embed/
+
 Sitemap: https://aiken.life/sitemap.xml

@@ -23,6 +23,8 @@ $carousel_id = 'grade-blog-carousel';
     <p class="mt-2 text-center text-slate-600"><?php echo br_after_period(htmlspecialchars($name_short) . 'の試験形式・勉強法・ポイントをコラムで解説しています。受験前の確認にお役立てください。'); ?></p>
     <?php if ((string) ($grade ?? '') === '2kyu'): ?>
     <p class="mt-4 text-center text-sm leading-relaxed text-slate-600">他のアプリとの違いは、<a class="font-semibold text-[#007f89] underline-offset-2 hover:underline" href="/blog/eiken-2kyu-app/">英検2級のアプリ</a>の比較にまとめています。</p>
+    <?php elseif ((string) ($grade ?? '') === 'jun2kyu'): ?>
+    <p class="mt-4 text-center text-sm leading-relaxed text-slate-600">他のアプリとの違いは、<a class="font-semibold text-[#007f89] underline-offset-2 hover:underline" href="/blog/eiken-jun2kyu-app/">英検準2級のアプリの比較</a>にまとめています。</p>
     <?php endif; ?>
 
     <?php if ($blog_items === []): ?>
