@@ -20,12 +20,13 @@ $plan_button_class = 'inline-flex w-full max-w-md items-center justify-center ga
   <div class="plan-offer__price">
     <p class="plan-offer__free">登録は無料</p>
     <p class="plan-offer__free-sub"><?php echo br_after_period(htmlspecialchars($plan_free_skills . 'は、回数の制限なく使えます。登録から' . (int) FREE_TRIAL_DAYS . '日間は、ほかの技能も回数の制限がありません。', ENT_QUOTES, 'UTF-8')); ?></p>
-    <div class="plan-offer__premium">
+    <div class="plan-offer__premium<?php echo $show_open_campaign ? '' : ' plan-offer__premium--regular'; ?>">
       <?php if ($show_open_campaign): ?>
-      <p class="plan-offer__premium-price">プレミアム <?php echo htmlspecialchars(monthly_price_label()); ?><span>定価 <?php echo htmlspecialchars(monthly_price_regular_label(false)); ?></span></p>
+      <p class="plan-offer__premium-price">プレミアム <?php echo htmlspecialchars(monthly_price_campaign_label()); ?><span>定価 <?php echo htmlspecialchars(monthly_price_regular_label(false)); ?></span></p>
       <p class="plan-offer__premium-note"><?php echo htmlspecialchars(open_campaign_pitch()); ?></p>
       <?php else: ?>
-      <p class="plan-offer__premium-price">プレミアム <?php echo htmlspecialchars(monthly_price_regular_label()); ?></p>
+      <p class="plan-offer__premium-price">プレミアム <?php echo htmlspecialchars(monthly_price_label()); ?></p>
+      <p class="plan-offer__premium-note"><?php echo htmlspecialchars(open_campaign_grandfather_note()); ?></p>
       <?php endif; ?>
     </div>
   </div>
@@ -74,7 +75,7 @@ $plan_button_class = 'inline-flex w-full max-w-md items-center justify-center ga
   <div class="plan-offer__cta">
     <a class="<?php echo $plan_button_class; ?>" href="<?php echo htmlspecialchars(lp_signup_url('plan_premium'), ENT_QUOTES, 'UTF-8'); ?>"><?php echo lp_start_cta_inner('h-5 w-5'); ?></a>
     <?php if ($show_open_campaign): ?>
-    <p class="plan-offer__after"><?php echo br_after_period(htmlspecialchars('このボタンでは課金されません。' . open_campaign_end_label() . 'までに登録し、アプリ内でプレミアムにすると、解約するまで' . monthly_price_label(false) . 'が続きます。', ENT_QUOTES, 'UTF-8')); ?></p>
+    <p class="plan-offer__after"><?php echo br_after_period(htmlspecialchars('このボタンでは課金されません。' . open_campaign_end_label() . 'までに登録し、アプリ内でプレミアムにすると、解約するまで' . monthly_price_campaign_label(false) . 'が続きます。', ENT_QUOTES, 'UTF-8')); ?></p>
     <?php else: ?>
     <p class="plan-offer__after"><?php echo br_after_period('このボタンでは課金されません。プレミアムは、学習を始めてからアプリ内で申し込めます。'); ?></p>
     <?php endif; ?>

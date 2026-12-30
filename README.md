@@ -47,7 +47,7 @@
 - **`robots.txt`** … `Sitemap:` に上記 URL を記載。ステージング用ドメインでは `robots.txt` の1行を書き換えてください。
 - ローカル: `http://localhost:8000/sitemap.xml`（`router.php` 使用時）。
 
-`/plan`（料金ページ）は `plan.php` で公開しています。料金変更時は `config.php` の `MONTHLY_PRICE` を更新してください。
+`/plan`（料金ページ）は `plan.php` で公開しています。表示価格は `config.php` の `MONTHLY_PRICE`（記念価格）と `MONTHLY_PRICE_REGULAR`（定価）です。`OPEN_CAMPAIGN_END` の翌日 0:00（日本時間）から、新規向けの表示が定価に切り替わります。
 
 `/tokushoho`（特定商取引法）は **`noindex, follow`**（`meta` + `X-Robots-Tag`）かつ**サイトマップ未掲載**です。本文は [app.aiken.life/tokushoho](https://app.aiken.life/tokushoho) と同趣旨で掲載しています。
 

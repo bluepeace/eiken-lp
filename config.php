@@ -44,11 +44,11 @@ define('CONTACT_FROM_NAME', 'AiKen');
 define('BRAND_TEXT_COLOR', '#00a2af');
 /** LP 本文・ナビの統一テキスト色 */
 define('LP_TEXT_COLOR', '#232323');
-/** 月額プラン料金（税込・円）。OPEN記念価格。LP・FAQ・特商法など表示の一元管理用 */
+/** 月額プランのOPEN記念価格（税込・円）。OPEN_CAMPAIGN_END まで新規に案内する */
 define('MONTHLY_PRICE', 980);
-/** 月額プランの定価（税込・円） */
+/** 月額プランの定価（税込・円）。記念価格の翌日（日本時間）から新規はこの価格 */
 define('MONTHLY_PRICE_REGULAR', 1480);
-/** OPEN記念価格の適用終了日（Y-m-d・当日まで有効） */
+/** OPEN記念価格の適用終了日（Y-m-d・日本時間・当日まで有効）。翌日 0:00 から定価 */
 define('OPEN_CAMPAIGN_END', '2026-12-31');
 /** 無料体験日数（正式オープン以降） */
 define('FREE_TRIAL_DAYS', 5);
@@ -489,8 +489,21 @@ function format_yen(int $amount): string {
     return number_format($amount) . '円';
 }
 
+/** 料金・ロゴなど、日付で切り替える表示の基準時刻（日本時間） */
+function lp_tokyo_now(?DateTimeImmutable $now = null): DateTimeImmutable
+{
+    $tz = new DateTimeZone('Asia/Tokyo');
+    return ($now ?? new DateTimeImmutable('now', $tz))->setTimezone($tz);
+}
+
+/** OPEN記念価格の終了日（日本時間） */
+function open_campaign_end_day(): DateTimeImmutable
+{
+    return new DateTimeImmutable(OPEN_CAMPAIGN_END . ' 00:00:00', new DateTimeZone('Asia/Tokyo'));
+}
+
 /** @param bool $with_tax 末尾に（税込）を付ける */
-function monthly_price_label(bool $with_tax = true): string {
+function monthly_price_campaign_label(bool $with_tax = true): string {
     $label = '月額' . format_yen(MONTHLY_PRICE);
     return $with_tax ? $label . '（税込）' : $label;
 }
@@ -501,8 +514,20 @@ function monthly_price_regular_label(bool $with_tax = true): string {
     return $with_tax ? $label . '（税込）' : $label;
 }
 
-function open_campaign_active(): bool {
-    return time() <= strtotime(OPEN_CAMPAIGN_END . ' 23:59:59');
+/** いま新規に案内する月額（税込・円）。記念価格の期間中は980、終了後は1480 */
+function monthly_price_current(?DateTimeImmutable $now = null): int
+{
+    return open_campaign_active($now) ? MONTHLY_PRICE : MONTHLY_PRICE_REGULAR;
+}
+
+/** いま新規に案内する月額の表示。キャンペーン中は記念価格、終了後は定価 */
+function monthly_price_label(bool $with_tax = true, ?DateTimeImmutable $now = null): string {
+    $label = '月額' . format_yen(monthly_price_current($now));
+    return $with_tax ? $label . '（税込）' : $label;
+}
+
+function open_campaign_active(?DateTimeImmutable $now = null): bool {
+    return lp_tokyo_now($now)->format('Y-m-d') <= OPEN_CAMPAIGN_END;
 }
 
 /**
@@ -510,12 +535,17 @@ function open_campaign_active(): bool {
  * 例: 2026年12月31日までに申し込むと、解約しない限りずっと月額980円のまま
  */
 function open_campaign_keep_note(): string {
-    return open_campaign_end_label() . 'までに申し込むと、解約しない限りずっと' . monthly_price_label(false) . 'のまま';
+    return open_campaign_end_label() . 'までに申し込むと、解約しない限りずっと' . monthly_price_campaign_label(false) . 'のまま';
 }
 
 /** 今月中に入ると、解約するまで記念価格が続く、という一文 */
 function open_campaign_pitch(): string {
-    return open_campaign_end_label() . 'までにプレミアムに入ると、解約するまで' . monthly_price_label(false) . '。1月からの新規は' . monthly_price_regular_label(false) . 'です。';
+    return open_campaign_end_label() . 'までにプレミアムに入ると、解約するまで' . monthly_price_campaign_label(false) . '。1月からの新規は' . monthly_price_regular_label(false) . 'です。';
+}
+
+/** 記念価格の終了後。期限内に入った人は980円のまま、という一文 */
+function open_campaign_grandfather_note(): string {
+    return open_campaign_end_label() . 'までにプレミアムに入り、解約していない場合は、' . monthly_price_campaign_label(false) . 'のままです。';
 }
 
 /**
@@ -527,9 +557,7 @@ function open_campaign_meta_lead(): string {
     if (!open_campaign_active()) {
         return '';
     }
-    $ts = strtotime(OPEN_CAMPAIGN_END);
-    $end = $ts ? date('n/j', $ts) : OPEN_CAMPAIGN_END;
-    return 'プレミアムは' . $end . 'までの入会で、解約するまで' . monthly_price_label(false) . '。';
+    return 'プレミアムは' . open_campaign_end_day()->format('n/j') . 'までの入会で、解約するまで' . monthly_price_campaign_label(false) . '。';
 }
 
 /**
@@ -538,14 +566,13 @@ function open_campaign_meta_lead(): string {
  */
 const OPEN_CAMPAIGN_META_SKIP_GRADES = ['jun1kyu', 'jun2kyu', '3kyu'];
 
-/** 記念価格を30日で割った、1日あたりの目安 */
+/** いま案内している月額を30日で割った、1日あたりの目安 */
 function monthly_price_per_day_label(): string {
-    $per = (int) round(MONTHLY_PRICE / 30);
+    $per = (int) round(monthly_price_current() / 30);
     return '1日あたり約' . $per . '円';
 }
 
 /** 例: 2026年12月31日 */
 function open_campaign_end_label(): string {
-    $ts = strtotime(OPEN_CAMPAIGN_END);
-    return $ts ? date('Y年n月j日', $ts) : OPEN_CAMPAIGN_END;
+    return open_campaign_end_day()->format('Y年n月j日');
 }

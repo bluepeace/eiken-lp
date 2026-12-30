@@ -2193,6 +2193,15 @@ img[loading="lazy"] {
   border: 1px solid #f3d3a8;
 }
 
+.plan-offer__premium--regular {
+  background: #f8fafc;
+  border-color: #e2e8f0;
+}
+
+.plan-offer__premium--regular .plan-offer__premium-note {
+  color: #475569;
+}
+
 .plan-offer__premium-price {
   margin: 0;
   color: #0f172a;

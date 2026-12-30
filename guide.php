@@ -244,6 +244,8 @@ include __DIR__ . '/includes/header.php';
           <p class="guide-trial__card-body"><?php echo br_after_period('単語と、5級から2級の文法は回数の制限なく無料です。リーディング・リスニング・ライティング・スピーキングは1日1セットまで（ライティングはAI添削1回まで）無料で続けられます。受験までしっかり取り組みたいときは、プレミアムプランをご検討ください。'); ?></p>
           <?php if (open_campaign_active()): ?>
           <p class="guide-trial__card-body mt-3 font-semibold text-slate-800"><?php echo br_after_period(htmlspecialchars(open_campaign_pitch())); ?></p>
+          <?php else: ?>
+          <p class="guide-trial__card-body mt-3 font-semibold text-slate-800"><?php echo br_after_period(htmlspecialchars('プレミアムプランは' . monthly_price_label() . 'です。' . open_campaign_grandfather_note())); ?></p>
           <?php endif; ?>
           <p class="mt-3"><a class="text-sm font-semibold text-[#50c2cb] underline-offset-2 hover:underline" href="/plan">料金プランを見る</a></p>
         </div>

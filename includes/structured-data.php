@@ -33,7 +33,7 @@ $jsonLd = [
         ],
         [
             '@type' => 'Offer',
-            'price' => (string) MONTHLY_PRICE,
+            'price' => (string) monthly_price_current(),
             'priceCurrency' => 'JPY',
             'description' => 'プレミアムプラン（月額・税込）。リーディング・リスニング・ライティング・スピーキングも制限なく使えます。',
         ],

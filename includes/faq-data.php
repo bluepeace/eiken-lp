@@ -12,7 +12,7 @@ function faq_monthly_price_answer(bool $with_plan_link = false): string
     if (open_campaign_active()) {
         $price = open_campaign_pitch();
     } else {
-        $price = 'プレミアムプランは' . monthly_price_regular_label() . 'です。';
+        $price = 'プレミアムプランは' . monthly_price_regular_label() . 'です。' . open_campaign_grandfather_note();
     }
     return 'Freeプランは追加料金なしで、単語と、5級から2級の文法を回数の制限なく使えます。' . $price . 'プレミアムプランに加入すると、リーディング・リスニング・ライティング・スピーキングも制限なく使えます。' . $tail;
 }
