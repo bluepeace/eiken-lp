@@ -24,7 +24,7 @@ include __DIR__ . '/breadcrumbs.php';
               'alt' => SITE_NAME,
               'width' => 1630,
               'height' => 524,
-              'class' => 'site-footer__logo logo' . (lp_xmas_logo_active() ? ' is-xmas' : ''),
+              'class' => 'site-footer__logo logo' . (lp_seasonal_logo_active() ? ' is-seasonal' : ''),
               'loading' => 'lazy',
           ]); ?>
         </a>

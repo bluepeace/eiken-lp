@@ -56,6 +56,10 @@ define('FREE_TRIAL_DAYS', 5);
 define('XMAS_LOGO_START', '2026-12-20');
 /** クリスマスロゴの表示終了日（Y-m-d・日本時間・当日含む） */
 define('XMAS_LOGO_END', '2026-12-25');
+/** 正月ロゴの表示開始日（Y-m-d・日本時間・当日含む） */
+define('NEWYEAR_LOGO_START', '2027-01-01');
+/** 正月ロゴの表示終了日（Y-m-d・日本時間・当日含む） */
+define('NEWYEAR_LOGO_END', '2027-01-07');
 
 require_once __DIR__ . '/includes/icons.php';
 /** 英検コラム（WordPress）REST API（更新日順） */
@@ -292,17 +296,39 @@ function asset(string $path): string {
     return rtrim(SITE_URL, '/') . '/' . ltrim($path, '/');
 }
 
-/** クリスマスロゴ期間中か（日本時間・開始日と終了日を含む） */
-function lp_xmas_logo_active(?DateTimeImmutable $now = null): bool
+/** 指定期間中か（日本時間・開始日と終了日を含む） */
+function lp_logo_period_active(string $start, string $end, ?DateTimeImmutable $now = null): bool
 {
     $tz = new DateTimeZone('Asia/Tokyo');
     $today = ($now ?? new DateTimeImmutable('now', $tz))->setTimezone($tz)->format('Y-m-d');
-    return $today >= XMAS_LOGO_START && $today <= XMAS_LOGO_END;
+    return $today >= $start && $today <= $end;
 }
 
-/** ヘッダー・フッター用ロゴ。期間中はクリスマス版、なければ通常ロゴ */
+/** クリスマスロゴ期間中か（日本時間・開始日と終了日を含む） */
+function lp_xmas_logo_active(?DateTimeImmutable $now = null): bool
+{
+    return lp_logo_period_active(XMAS_LOGO_START, XMAS_LOGO_END, $now);
+}
+
+/** 正月ロゴ期間中か（日本時間・開始日と終了日を含む） */
+function lp_newyear_logo_active(?DateTimeImmutable $now = null): bool
+{
+    return lp_logo_period_active(NEWYEAR_LOGO_START, NEWYEAR_LOGO_END, $now);
+}
+
+/** フッターで季節ロゴの色を残すか */
+function lp_seasonal_logo_active(?DateTimeImmutable $now = null): bool
+{
+    return lp_newyear_logo_active($now) || lp_xmas_logo_active($now);
+}
+
+/** ヘッダー・フッター用ロゴ。期間中は正月版・クリスマス版、なければ通常ロゴ */
 function lp_logo_path(): string
 {
+    $newyear = '/assets/images/logo-aiken-newyear.png';
+    if (lp_newyear_logo_active() && is_file(__DIR__ . $newyear)) {
+        return $newyear;
+    }
     $xmas = '/assets/images/logo-aiken-xmas.png';
     if (lp_xmas_logo_active() && is_file(__DIR__ . $xmas)) {
         return $xmas;

@@ -4187,8 +4187,8 @@ body.is-lightbox-locked {
   filter: brightness(0) invert(1);
 }
 
-/* クリスマスロゴは赤とサンタ衣装を残す */
-.site-footer__logo.is-xmas {
+/* 季節ロゴは衣装と文字色を残す */
+.site-footer__logo.is-seasonal {
   filter: none;
 }
 
